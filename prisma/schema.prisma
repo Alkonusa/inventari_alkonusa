@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Laptop {
+  id            Int      @id @default(autoincrement())
+  // Nomor urut baris persis seperti sheet MASTER LAPTOP di Excel.
+  sequenceNo    Int?     @unique
+  // Salah satu kode boleh kosong: baris SBY tanpa Kode JKT, atau sebaliknya.
+  kodeSby       String?
+  kodeJkt       String?
+  item          String
+  processor     String?
+  ram           String?
+  ssd           String?
+  hdd           String?
+  vga           String?
+  lcd           String?
+  // History pemegang PI 1..PI 10, teks apa adanya dari Excel (boleh berisi
+  // teks status seperti "RUSAK ...", boleh kosong, boleh sama dengan
+  // pemegang saat ini). Disiapkan 10 slot sekaligus agar kolom PI baru
+  // tidak perlu migrasi lagi.
+  pi1           String?
+  pi2           String?
+  pi3           String?
+  pi4           String?
+  pi5           String?
+  pi6           String?
+  pi7           String?
+  pi8           String?
+  pi9           String?
+  pi10          String?
+  // Disimpan sebagai String (SQLite tidak mendukung enum native).
+  // Nilai valid: AKTIF, STOCK, RUSAK, PROSES_PENARIKAN, HILANG_DI_PROYEK, DIBAWA_YBS
+  // Divalidasi di src/lib/validation.ts (Zod).
+  status        String   @default("AKTIF")
+  currentHolder String?
+  jabatan       String?
+  proyek        String?
+  notes         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  handovers     HandoverHistory[]
+
+  @@unique([kodeSby])
+  @@unique([kodeJkt])
+  @@index([status])
+  @@index([proyek])
+}
+
+model HandoverHistory {
+  id          Int      @id @default(autoincrement())
+  laptopId    Int
+  laptop      Laptop   @relation(fields: [laptopId], references: [id], onDelete: Cascade)
+  holder      String?
+  jabatan     String?
+  proyek      String?
+  status      String?
+  notes       String?
+  // Urutan PI 1..5 saat impor dari Excel (null untuk serah terima manual).
+  legSequence Int?
+  createdAt   DateTime @default(now())
+
+  @@index([laptopId])
+}
