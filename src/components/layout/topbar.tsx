@@ -3,18 +3,27 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { LayoutDashboard, Laptop, PlusCircle, FileSpreadsheet, LogOut, Moon, Sun } from "lucide-react";
+import { LayoutDashboard, Laptop, PlusCircle, FileSpreadsheet, LogOut, Moon, Sun, Users, ScrollText } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
   { href: "/laptops", label: "Master Laptop", icon: Laptop },
   { href: "/laptops/new", label: "Tambah Laptop", icon: PlusCircle },
+  { href: "/accounts", label: "Akun", icon: Users },
+  { href: "/activity", label: "Log Aktivitas", icon: ScrollText },
 ];
 
-export function Topbar() {
+export function Topbar({ user }: { user: { username: string; name: string } | null }) {
   const pathname = usePathname();
-  if (pathname === "/login") return null;
+  const [isDark, setIsDark] = useState(false);
+  useEffect(() => {
+    const dark = localStorage.getItem("theme") === "dark";
+    setIsDark(dark);
+    document.documentElement.classList.toggle("dark", dark);
+  }, []);
+
+  if (pathname === "/login" || !user) return null;
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
@@ -23,13 +32,6 @@ export function Topbar() {
       "flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium transition-all duration-200",
       active ? "bg-zinc-900 text-zinc-50 shadow-sm" : "text-zinc-700 hover:bg-zinc-100"
     );
-
-  const [isDark, setIsDark] = useState(false);
-  useEffect(() => {
-    const dark = localStorage.getItem("theme") === "dark";
-    setIsDark(dark);
-    document.documentElement.classList.toggle("dark", dark);
-  }, []);
 
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white">
@@ -49,6 +51,12 @@ export function Topbar() {
             <FileSpreadsheet className="size-4" />
             Export Excel
           </a>
+          <span
+            className="hidden items-center rounded-full bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-700 lg:inline-flex"
+            title={user.name}
+          >
+            {user.name} ({user.username})
+          </span>
           <button
             type="button"
             onClick={() => {

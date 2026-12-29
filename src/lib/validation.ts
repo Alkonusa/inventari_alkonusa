@@ -57,6 +57,25 @@ export const handoverSchema = z.object({
 
 export type HandoverInput = z.infer<typeof handoverSchema>;
 
+export const accountSchema = z
+  .object({
+    username: z
+      .string()
+      .trim()
+      .min(3, "Username minimal 3 karakter")
+      .max(32, "Username maksimal 32 karakter")
+      .regex(/^[a-zA-Z0-9_.-]+$/, "Username hanya boleh huruf, angka, titik, strip, underscore"),
+    name: z.string().trim().min(1, "Nama wajib diisi").max(80),
+    password: z.string().min(8, "Password minimal 8 karakter").max(200),
+    confirmPassword: z.string().min(1, "Konfirmasi password wajib diisi"),
+  })
+  .refine((d) => d.password === d.confirmPassword, {
+    message: "Konfirmasi password tidak sama",
+    path: ["confirmPassword"],
+  });
+
+export type AccountInput = z.infer<typeof accountSchema>;
+
 export type FormState = {
   ok: boolean;
   errors?: Record<string, string[] | undefined>;

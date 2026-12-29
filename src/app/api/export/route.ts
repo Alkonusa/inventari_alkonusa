@@ -2,6 +2,8 @@ import * as XLSX from "xlsx";
 import { prisma } from "@/lib/db";
 import { PI_FIELDS, piColumnCount } from "@/lib/pi";
 import { statusLabel } from "@/lib/status";
+import { getCurrentUser } from "@/lib/auth";
+import { logActivity } from "@/lib/activity";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +12,16 @@ export const dynamic = "force-dynamic";
 // VGA | LCD | PI 1..PI n | Pemegang | Jabatan | Proyek | Catatan | Status
 // Jumlah kolom PI mengikuti isi data (minimal 5, maksimal 10).
 export async function GET() {
+  const actor = await getCurrentUser();
+  if (!actor) return new Response("Unauthorized", { status: 401 });
   const laptops = await prisma.laptop.findMany({ orderBy: [{ sequenceNo: "asc" }, { id: "asc" }] });
+  await logActivity({
+    actor,
+    action: "LAPTOP_EXPORTED",
+    entityType: "Laptop",
+    summary: `Export Excel: ${laptops.length} laptop`,
+    metadata: { count: laptops.length },
+  }).catch(() => {});
   const piCols = laptops.reduce((max, l) => Math.max(max, piColumnCount(l)), 5);
   const piFields = PI_FIELDS.slice(0, piCols);
 

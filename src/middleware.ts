@@ -1,9 +1,16 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
+import { SESSION_COOKIE } from "@/lib/auth-constants";
 
-export async function middleware(req: NextRequest) {
+// Middleware hanya gerbang cepat berbasis keberadaan cookie (Edge tidak bisa
+// query database). Pemeriksaan sesi yang sebenarnya dilakukan server-side di
+// layout (getCurrentUser), server action, dan route API.
+export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
-  if (await verifySessionToken(req.cookies.get(SESSION_COOKIE)?.value)) return NextResponse.next();
+  const res = NextResponse.next();
+  res.headers.set("x-pathname", pathname);
+
+  if (pathname === "/login") return res;
+  if (req.cookies.get(SESSION_COOKIE)?.value) return res;
 
   const url = req.nextUrl.clone();
   url.pathname = "/login";
@@ -13,5 +20,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!login|api/auth|api/health|_next/static|_next/favicon.ico|favicon.ico).*)"],
+  matcher: ["/((?!api/auth|api/health|_next/static|_next/favicon.ico|favicon.ico).*)"],
 };

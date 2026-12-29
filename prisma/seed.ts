@@ -1,4 +1,5 @@
 import { PrismaClient } from "@prisma/client";
+import { hashPassword } from "../src/lib/password";
 
 const prisma = new PrismaClient();
 
@@ -149,6 +150,18 @@ const DATA: SeedLaptop[] = [
 ];
 
 async function main() {
+  // Akun awal (bootstrap) hanya bila tabel User masih kosong. Kredensial dari
+  // env ADMIN_USERNAME/ADMIN_PASSWORD; sesudahnya login memakai tabel User.
+  const userCount = await prisma.user.count();
+  if (userCount === 0) {
+    const username = (process.env.ADMIN_USERNAME || "admin").trim().toLowerCase();
+    const password = process.env.ADMIN_PASSWORD || "adminalkonusa123";
+    await prisma.user.create({
+      data: { username, name: "Administrator", passwordHash: await hashPassword(password) },
+    });
+    console.log(`Akun awal dibuat: ${username}`);
+  }
+
   for (const item of DATA) {
     const { history, ...laptop } = item;
     const row = await prisma.laptop.upsert({
