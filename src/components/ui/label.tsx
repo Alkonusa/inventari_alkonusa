@@ -5,7 +5,10 @@ const Label = React.forwardRef<HTMLLabelElement, React.LabelHTMLAttributes<HTMLL
   ({ className, ...props }, ref) => (
     <label
       ref={ref}
-      className={cn("text-sm font-medium leading-none text-zinc-700 mb-1 block", className)}
+      className={cn(
+        "text-sm font-medium leading-none text-[rgb(var(--color-foreground-main))] mb-1 block",
+        className
+      )}
       {...props}
     />
   )

@@ -1,80 +1,121 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* ---- Font ---- */
+  --font-sans: "Plus Jakarta Sans", ui-sans-system, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  /* Warna Design System — Inventaris ATI */
-  --color-primary: 15 23 42;        /* #0F172A Navy */
-  --color-on-primary: 255 255 255;  /* #FFFFFF */
-  --color-secondary: 51 65 85;      /* #334155 */
-  --color-accent: 3 105 161;        /* #0369A1 Blue CTA */
-  --color-background: 248 250 252;  /* #F8FAFC */
-  --color-foreground: 2 6 23;       /* #020617 */
-  --color-card: 255 255 255;        /* #FFFFFF */
-  --color-muted: 232 236 241;       /* #E8ECF1 */
-  --color-muted-foreground: 71 85 105; /* #475569 */
-  --color-border: 226 232 240;      /* #E2E8F0 */
-  --color-ring: 15 23 42;           /* #0F172A */
+  /* ---- Design Tokens — Light (Neumorphism Bold) ----
+       Background & surface: #E4E9F0
+  */
+  --color-background: 228 233 240;   /* #E4E9F0 */
+  --color-foreground: 26 34 51;      /* #1A2233 */
+  --color-card: 228 233 240;         /* #E4E9F0 (same as bg — neumorphic surface) */
+  --color-surface: 228 233 240;      /* #E4E9F0 */
+
+  /* Teks utama / sekunder / aksen */
+  --color-foreground-main: 26 34 51;     /* #1A2233 */
+  --color-foreground-secondary: 74 85 104; /* #4A5568 */
+  --color-accent: 47 75 216;             /* #2F4BD8 */
+
+  --color-muted: 228 233 240;         /* #E4E9F0 */
+  --color-muted-foreground: 74 85 104; /* #4A5568 */
+  --color-border: 176 189 204;        /* #B0BDCC — tepi kontrol (a11y, bukan warna permukaan) */
+  --color-ring: 47 75 216;            /* #2F4BD8 focus ring */
 
   /* Status warna */
-  --color-success: 22 163 74;       /* #16A34A */
-  --color-warning: 217 119 6;       /* #D97706 */
-  --color-destructive: 220 38 38;   /* #DC2626 */
-  --color-info: 37 99 235;          /* #2563EB */
+  --color-success: 11 107 57;    /* #0B6B39 Aktif */
+  --color-info: 7 89 133;        /* #075985 Stock */
+  --color-destructive: 185 28 28; /* #B91C1C Rusak */
+  --color-warning: 146 64 14;    /* #92400E Proses Penarikan */
+  --color-gray-900: 31 41 55;    /* #1F2937 Hilang Di Proyek */
+  --color-violet: 109 40 217;    /* #6D28D9 Dibawa YBS */
 
   /* Spacing & radius tokens */
+  --radius-card: 20px;       /* kartu */
+  --radius-control: 12px;    /* tombol / input */
+
+  /* Shadow tokens — Neumorphism */
+  --shadow-neumo-light:
+    8px 8px 16px #B4BDCC, -8px -8px 16px #FFFFFF;
+  --shadow-neumo-inset:
+    inset 4px 4px 8px #B4BDCC, inset -4px -4px 8px #FFFFFF;
+
+  /* Legacy aliases (kept for any remaining references) */
+  --color-primary: 26 34 51;
+  --color-on-primary: 255 255 255;
+  --color-secondary: 74 85 104;
+  --color-muted-legacy: 232 236 241;
+  --color-ring-legacy: 15 23 42;
+
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
 
-  /* Shadow tokens */
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
 }
 
 body {
-  @apply bg-zinc-50 text-zinc-900 antialiased;
+  @apply antialiased;
+  background-color: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  font-family: var(--font-sans);
 }
 
-/* Dark mode overrides */
+/* ---- Dark mode overrides (token terpisah) ---- */
 .dark {
-  --color-background: 15 23 42;
-  --color-foreground: 248 250 252;
-  --color-card: 30 41 59;
-  --color-muted: 30 41 59;
-  --color-muted-foreground: 148 163 184;
-  --color-border: 51 65 85;
+  --color-background: 15 20 30;      /* #0F141E */
+  --color-foreground: 240 246 253;   /* #F0F6FD */
+  --color-card: 15 20 30;            /* #0F141E */
+  --color-surface: 15 20 30;         /* #0F141E */
+
+  --color-foreground-main: 240 246 253;  /* #F0F6FD */
+  --color-foreground-secondary: 148 163 184; /* #94A3B8 */
+  --color-accent: 99 102 241;            /* #6366F1 */
+
+  --color-muted: 15 20 30;           /* #0F141E */
+  --color-muted-foreground: 148 163 184; /* #94A3B8 */
+  --color-border: 30 41 59;          /* #1E293B */
+  --color-ring: 99 102 241;          /* #6366F1 focus ring */
+
+  /* Status dark (lebih lembut agar kontras tetap >= 4.5:1) */
+  --color-success: 34 197 94;    /* #22C55E */
+  --color-info: 56 189 248;      /* #38BDF8 */
+  --color-destructive: 248 113 113; /* #F87171 */
+  --color-warning: 251 191 36;   /* #FBBF24 */
+  --color-gray-900: 156 163 175; /* #9CA3AF */
+  --color-violet: 192 132 252;   /* #C084FC */
+
+  --shadow-neumo-light:
+    8px 8px 16px #0A0E16, -8px -8px 16px #202A40;
+  --shadow-neumo-inset:
+    inset 4px 4px 8px #0A0E16, inset -4px -4px 8px #202A40;
 }
 
-.dark body {
-  @apply bg-zinc-900 text-zinc-100;
+/* Focus ring utilities */
+.focus-ring\:2 {
+  outline: none;
+}
+.focus-ring\:2:focus-visible {
+  box-shadow: 0 0 0 2px rgb(var(--color-ring));
 }
 
-.dark .border-zinc-200 {
-  @apply border-zinc-800;
+/* Reset default focus outline on interactive elements, replaced by ring */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid rgb(var(--color-ring));
+  outline-offset: 2px;
 }
 
-.dark .bg-zinc-50 {
-  @apply bg-zinc-900;
-}
-
-.dark .bg-zinc-100 {
-  @apply bg-zinc-800;
-}
-
-.dark .text-zinc-500 {
-  @apply text-zinc-400;
-}
-
-.dark .text-zinc-700 {
-  @apply text-zinc-300;
-}
-
-.dark .bg-white {
-  @apply bg-zinc-800;
-}
-
-.dark .shadow-sm {
-  @apply shadow-none;
+/* Ensure links/buttons get the accent focus ring color */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: rgb(var(--color-ring)) !important;
 }

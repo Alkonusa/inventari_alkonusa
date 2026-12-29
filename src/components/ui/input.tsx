@@ -7,7 +7,13 @@ const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLI
       ref={ref}
       type={type}
       className={cn(
-        "flex h-10 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm shadow-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-zinc-50 aria-invalid:ring-2 aria-invalid:ring-red-500/20 aria-invalid:border-red-500",
+        /* neumo control base */
+        "rounded-[12px] bg-[rgb(var(--color-background))] border border-[rgb(var(--color-border))] shadow-[var(--shadow-neumo-light)]",
+        "px-3 py-2 text-sm text-[rgb(var(--color-foreground-main))]",
+        "transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--color-ring))]",
+        "disabled:cursor-not-allowed disabled:opacity-50",
+        "aria-invalid:border-[rgb(var(--color-destructive))] aria-invalid:ring-2 aria-invalid:ring-[rgb(var(--color-destructive))]/20",
+        "placeholder-[rgb(var(--color-muted-foreground))]",
         className
       )}
       {...props}

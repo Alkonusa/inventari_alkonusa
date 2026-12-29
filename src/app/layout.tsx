@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import "./globals.css";
-import { Topbar } from "@/components/layout/topbar";
+import { Sidebar } from "@/components/layout/sidebar";
 import { getCurrentUser } from "@/lib/auth";
 
 export const metadata: Metadata = {
@@ -18,11 +18,25 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html lang="id" suppressHydrationWarning>
-      <body>
-        <Topbar user={user ? { username: user.username, name: user.name } : null} />
-        <main className="min-w-0">
-          <div className="mx-auto w-full max-w-[1600px] min-w-0 px-3 py-4 sm:px-4">{children}</div>
-        </main>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-screen">
+        {user ? (
+          <div className="flex min-h-screen items-stretch">
+            <Sidebar user={{ username: user.username, name: user.name }} />
+            <main className="min-w-0 flex-1">
+              <div className="mx-auto w-full max-w-[1600px] px-4 py-5 sm:px-5">{children}</div>
+            </main>
+          </div>
+        ) : (
+          children
+        )}
       </body>
     </html>
   );
