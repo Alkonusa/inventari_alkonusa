@@ -3,13 +3,14 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { LayoutDashboard, Laptop, PlusCircle, FileSpreadsheet, LogOut, Moon, Sun, Users, ScrollText } from "lucide-react";
+import { LayoutDashboard, Laptop, PlusCircle, FileSpreadsheet, LogOut, Moon, Sun, Users, ScrollText, FileUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
   { href: "/laptops", label: "Master Laptop", icon: Laptop },
   { href: "/laptops/new", label: "Tambah Laptop", icon: PlusCircle },
+  { href: "/laptops/import", label: "Import Excel", icon: FileUp },
   { href: "/accounts", label: "Akun", icon: Users },
   { href: "/activity", label: "Log Aktivitas", icon: ScrollText },
 ];

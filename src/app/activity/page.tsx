@@ -22,6 +22,7 @@ const ACTION_LABELS: Record<string, string> = {
   LAPTOP_DELETED: "Hapus laptop",
   LAPTOP_HANDOVER: "Serah terima",
   LAPTOP_EXPORTED: "Export Excel",
+  LAPTOP_IMPORTED: "Impor Excel",
 };
 
 function fmtDate(d: Date) {

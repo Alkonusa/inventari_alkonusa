@@ -29,6 +29,8 @@ services:
     environment:
       DATABASE_URL: "file:/app/data/inventaris.db"
       NODE_ENV: production
+      # File impor Excel sementara (pratinjau) — di volume, bukan di image.
+      IMPORT_TMP_DIR: "/app/data/import-tmp"
     volumes:
       - inventaris-data:/app/data
     restart: unless-stopped
